@@ -27,3 +27,7 @@ Use Supertest and SQLite for assertions on the actual API, with provider failure
 ## 2026-12-13 · GitHub publication
 
 The user authorized publishing `main` to `Kushagra-Dobriyal/CRED_Asng_ResolutionDesk`. Preflight showed zero branch heads on the target. `git push -u origin main` created `main` from verified delivery commit `f72a20b` and configured local tracking. The application continues to run locally.
+
+## 2026-12-13 · Reproducible review
+
+The README leads with a local investigation and shows the evidence panel captured by the browser test. The passing and failing examples use the same ledger, making it possible to inspect why one candidate reaches review and another triggers escalation. Live Gemini setup is optional and has a separate verification step.

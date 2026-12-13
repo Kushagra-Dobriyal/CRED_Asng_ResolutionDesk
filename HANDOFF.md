@@ -24,3 +24,7 @@ The Gemini check exited with the documented missing-key message. `.env`, generat
 ## Next action for live evaluation
 
 Use a private rotated key in the ignored root `.env`. Run `npm run gemini:check` once to discover available models, set `GEMINI_MODEL`, and rerun to verify structured generation. Set `APP_MODE=live` and repeat the mandatory cases with live reasoning, then add live results to the evaluation. Keep synthetic evidence labeled and record quota/provider errors exactly.
+
+## README verification
+
+Updated `README.md`, `docs/demo/dashboard-evidence.png`, `TASKS.md`, `DECISION_LOG.md`, and this handoff. In a clean clone of `a910b8b`, `npm ci` and `npm run dev` worked without a local environment file. The web page and both health routes returned HTTP 200. `npm run lint`, `npm test` (9 tests), `npm run build`, and `npm run test:browser` (5 scenarios and a mobile check) passed. Only the blank `.env.example` template appeared in the tracked environment file history. `npm audit --omit=dev` reported zero findings. The full audit flagged three development dependencies in the Vitest toolchain.

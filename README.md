@@ -1,51 +1,79 @@
 # Resolution Desk
 
-A local AI-assisted product and engineering workspace for the **Autonomous AI Product & Engineering Agent** assignment. Submit a request, collect missing context, inspect synthetic evidence, review requirements, and track work through verification.
+An AI assistant for product and engineering teams. Resolution Desk takes reports like “the numbers look wrong,” asks for the missing details, and checks proposed fixes against a sample application. For feature requests, it turns the conversation into a versioned requirements document and tracks approved work through verification.
+
+[Demo video](docs/demo/resolution-desk.webm) · [Evaluation results](docs/EVALUATION_RESULTS.md) · [Architecture](docs/ARCHITECTURE.md) · [Design decisions](DECISION_LOG.md)
 
 ## Run locally
 
-Requires Node.js 24 or newer and npm. From this folder, run:
+Use **Node.js 24+** and **npm**. The five scenarios run with synthetic data and require no API key or database setup.
 
-```powershell
+```bash
+git clone https://github.com/Kushagra-Dobriyal/CRED_Asng_ResolutionDesk.git
+cd CRED_Asng_ResolutionDesk
 npm ci
-npm run seed
 npm run dev
 ```
 
-Open [Resolution Desk](http://127.0.0.1:5173/) and choose **Administrator**. The **Scenario lab** launches all five assignment flows. For scenarios 1–3, choose **Insert synthetic details** in the conversation and then **Send message**. Use **Evidence**, **Requirements**, **Ownership**, and **Activity** to inspect outcomes. Public demo accounts also include Requester, Product manager, and Engineer.
+Open [Resolution Desk](http://127.0.0.1:5173/) and select **Administrator → Scenario lab**. The API listens on port `4173` and creates the SQLite database at `data/agent.sqlite` on first use.
 
-To serve the production web bundle and API together:
+## Investigate a dashboard mismatch
 
-```powershell
-npm run build
-npm start
-```
+> “The collection dashboard is showing incorrect numbers.”
 
-Open the [bundled app](http://127.0.0.1:4173/). Stop the development process first if it already owns port 4173. The app binds to loopback. It auto-seeds the synthetic data, stores workspace state in `data/agent.sqlite`, and uses one Node process per database file.
+Choose **Dashboard mismatch → Insert synthetic details → Send message**. Open **Evidence** and expand **Candidate passed regression checks**.
 
-## Enable live Gemini
+The dashboard reports **1,370** received, but the ledger records only **820** in payments. The dashboard sums `row.due`, counting unpaid balances as cash received. Switching to `row.paid` includes the partial payment of **320** and passes all three regression checks.
 
-1. Rotate any key shared through a screenshot or chat in [Google AI Studio](https://aistudio.google.com/apikey).
-2. Copy `.env.example` to a private root `.env` and set `GEMINI_API_KEY` with the new value.
-3. Run `npm run gemini:check` with `GEMINI_MODEL` empty to list the models that the account reports for content generation.
-4. Put a model from that list in `GEMINI_MODEL` and run `npm run gemini:check` again. A successful check returns the model, a validated decision, latency and token counts.
-5. Set `APP_MODE=live` and restart the server. Check the mode label in the sidebar and the model name in **Activity** after an agent run.
+![Evidence panel showing the proposed change from row.due to row.paid, three passing checks, and the tool history](docs/demo/dashboard-evidence.png)
 
-The default offline mode exercises five explicit synthetic cases and offers the same manual workspace tools for other requests. Live mode uses the Google Gen AI SDK to plan from the ongoing conversation and observations. [Google Gen AI JavaScript SDK](https://googleapis.github.io/js-genai/)
+Now try **Failing fix**. The first candidate counts only settled payments and returns **500**. The second includes the partial payment and returns **820**, but a deliberately conflicting test expects **900**. Resolution Desk escalates the request with both results so an engineer can check the expectation.
 
-## Verify
+## Try the other scenarios
 
-```powershell
-npm run typecheck
+| Scenario | What to inspect |
+| --- | --- |
+| **Agent productivity** | Send the suggested details and open **Requirements**. The draft leaves the baseline and target open. Approve it, then select **Ownership → Create tickets**. |
+| **After-hours calling** | Send the suggested details. **Activity** shows why the classification changed from bug to configuration. **Evidence** shows the current and superseded versions of the fictional 7 PM calling rule. |
+| **Conflicting stakeholders** | Select **Review conflict**. Two stakeholders disagree on masking phone numbers in exports. A reviewer must record a decision and revise the requirements before approval. |
+
+Use **Ownership** to assign work, track blockers, and schedule follow-ups. At verification, the requester can confirm the outcome or reopen the issue.
+
+## How the agent works
+
+**Demo mode** uses predefined plans for the five scenarios. The app executes the tools, SQLite queries, permission checks, and tests locally. Other free-form requests receive a generic follow-up.
+
+**Live mode** uses Gemini to choose a follow-up question, revise a classification, propose a tool call, or draft requirements. In both modes, the React UI sends requests to a TypeScript and Express API that controls execution.
+
+| Decision | How the server handles it |
+| --- | --- |
+| What context matters? | The [agent loop](apps/api/src/agent.ts) supplies recent messages, evidence, feedback, stakeholder decisions, and accessible requests. Tool results inform the next planning step. |
+| Can a tool run? | Zod validates the [plan](packages/shared/src/index.ts). The [tool registry](apps/api/src/sandbox.ts) checks permissions and requires dashboard, ledger, and source evidence before testing either of two predefined fixes in memory. The diff goes to human review. |
+| When does a run stop? | The default budget is four planning steps with a cap of eight tool calls. **Activity** records latency, calls, and token usage. A [provider failure](apps/api/src/ai/provider.ts) leaves the request available for retry. |
+| Who approves requirements? | A product manager or administrator approves a specific version of the product requirements document (PRD). [Workflow rules](apps/api/src/workflow.ts) block new tickets until the latest version has approval and all conflicts are resolved. |
+
+## Enable live Gemini (optional)
+
+1. Copy [`.env.example`](.env.example) to `.env` in the repository root. Set `GEMINI_API_KEY` using a private [Google AI Studio key](https://aistudio.google.com/apikey). Leave `GEMINI_MODEL` empty.
+2. Run `npm run gemini:check` to list models available to the account.
+3. Set `GEMINI_MODEL` to a returned name. Rerun the check and look for `"checked": true` to confirm a valid structured response.
+4. Set `APP_MODE=live`, restart the app, and select **New request**.
+
+Git ignores the local `.env` file. The key stays on the server. Live mode sends request context to Gemini, so use synthetic examples with the shared demo accounts.
+
+## Verify the implementation
+
+The offline evaluation covers **9 API tests**, **5 desktop scenarios**, and **1 mobile submission and reload check**. It includes simulated malformed model output and quota errors. Live Gemini response quality remains unverified. [Results](docs/EVALUATION_RESULTS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
+
+```bash
 npm run lint
-npm run test
+npm test
 npm run build
 npm run test:browser
 ```
 
-Browser checks use installed Microsoft Edge by default. Set `BROWSER_CHANNEL` to `chrome` to use installed Google Chrome. To reproduce the silent walkthrough, install the Playwright recorder with `npx playwright install ffmpeg` and run `npm run demo:record`. The browser script uses an isolated synthetic SQLite database and writes screenshots to `artifacts/`. [Playwright browser channels](https://playwright.dev/docs/browsers#google-chrome--microsoft-edge), [Playwright video recording](https://playwright.dev/docs/videos)
+The build type-checks the project and bundles the UI with Vite. Browser tests use the bundle and an isolated database. They require installed Microsoft Edge by default, or Google Chrome with `BROWSER_CHANNEL=chrome`.
 
-- [Demo script](docs/DEMO_SCRIPT.md) and [walkthrough video](docs/demo/resolution-desk.webm)
-- [Architecture](docs/ARCHITECTURE.md) and [API contract](docs/API_CONTRACT.md)
-- [Evaluation results](docs/EVALUATION_RESULTS.md) and [known limitations](docs/KNOWN_LIMITATIONS.md)
-- [Original assignment](docs/source/AI_Engineering_Assignment_2026-27.pdf) and [decision log](DECISION_LOG.md)
+To serve the built UI and API together, stop the dev servers and run `npm start`. Open [the bundled app](http://127.0.0.1:4173/).
+
+[API reference](docs/API_CONTRACT.md) · [Security controls](docs/SECURITY.md) · [Demo guide](docs/DEMO_SCRIPT.md) · [API tests](tests/workspace.test.ts) · [Browser tests](scripts/browser-smoke.ts)

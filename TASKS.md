@@ -33,6 +33,7 @@ Last verified 2026-12-13. Resolution Desk is implemented and locally runnable. T
 - [x] Record a short walkthrough, document setup and update architecture, security, API, evaluation and limitations.
 - [x] Create local Git history. Source implementation is in `88fd26f`.
 - [x] Publish the verified project to the authorized GitHub repository on `main`.
+- [x] Verify the README from a fresh clone and check the tracked history for private environment files. See [verification notes](HANDOFF.md#readme-verification).
 - [ ] Authorize an external deployment if needed.
 - [ ] Add production identity, customer integrations and external reminder delivery if expanding beyond the assignment sandbox.
 
