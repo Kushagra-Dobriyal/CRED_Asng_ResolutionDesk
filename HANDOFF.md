@@ -17,6 +17,10 @@
 
 The Gemini check exited with the documented missing-key message. `.env`, generated SQLite data, build output and browser artifacts are ignored. The intentional demo walkthrough is tracked.
 
+## GitHub publication
+
+`git ls-remote --heads` confirmed the authorized repository had zero branch heads before publication. `git remote add origin` set the destination and `git push -u origin main` created `main` from `f72a20b`. The local branch tracks `origin/main`. [Resolution Desk on GitHub](https://github.com/Kushagra-Dobriyal/CRED_Asng_ResolutionDesk)
+
 ## Next action for live evaluation
 
 Use a private rotated key in the ignored root `.env`. Run `npm run gemini:check` once to discover available models, set `GEMINI_MODEL`, and rerun to verify structured generation. Set `APP_MODE=live` and repeat the mandatory cases with live reasoning, then add live results to the evaluation. Keep synthetic evidence labeled and record quota/provider errors exactly.

@@ -32,7 +32,8 @@ Last verified 2026-12-13. Resolution Desk is implemented and locally runnable. T
 - [x] Verify five offline paths in desktop Edge and requester persistence at a mobile viewport.
 - [x] Record a short walkthrough, document setup and update architecture, security, API, evaluation and limitations.
 - [x] Create local Git history. Source implementation is in `88fd26f`.
-- [ ] Authorize a GitHub remote or external deployment if those integrations are needed.
+- [x] Publish the verified project to the authorized GitHub repository on `main`.
+- [ ] Authorize an external deployment if needed.
 - [ ] Add production identity, customer integrations and external reminder delivery if expanding beyond the assignment sandbox.
 
 See [Evaluation results](docs/EVALUATION_RESULTS.md), [known limitations](docs/KNOWN_LIMITATIONS.md) and [handoff](HANDOFF.md).

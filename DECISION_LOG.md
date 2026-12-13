@@ -23,3 +23,7 @@ Store each PRD version and stakeholder position separately. Exact field matching
 ## 2026-12-13 · Evaluation and presentation
 
 Use Supertest and SQLite for assertions on the actual API, with provider failures substituted at the model boundary. Use Playwright and installed Edge for the built app, mobile viewport verification and a reproducible silent demo. This verifies local workflow behavior and leaves live model quality as an independent evaluation gate. [Playwright video recording](https://playwright.dev/docs/videos)
+
+## 2026-12-13 · GitHub publication
+
+The user authorized publishing `main` to `Kushagra-Dobriyal/CRED_Asng_ResolutionDesk`. Preflight showed zero branch heads on the target. `git push -u origin main` created `main` from verified delivery commit `f72a20b` and configured local tracking. The application continues to run locally.

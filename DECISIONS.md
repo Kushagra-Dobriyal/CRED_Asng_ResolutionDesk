@@ -11,4 +11,4 @@
 | Candidate handling | Evaluate two scoped functional candidates in memory and retain review diffs and test artifacts | Verified |
 | Product | Immutable PRD versions. Human approval gates tickets. Explicit matching-field conflicts retain both positions | Verified |
 | Knowledge | SQLite lexical search, dated revisions, prior issue context and human feedback | Verified locally |
-| Hosting and source control | Loopback bundle with local Git history. GitHub and hosting targets require separate authorization | Local only |
+| Hosting and source control | Source published to the authorized GitHub repository. The app runs locally on loopback | GitHub source published |
