@@ -1,0 +1,55 @@
+{
+  "name": "resolution-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "sandbox/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "start": "node --env-file-if-exists=.env --import tsx apps/api/src/index.ts",
+    "seed": "node --env-file-if-exists=.env --import tsx apps/api/src/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages sandbox tests scripts",
+    "test": "vitest run",
+    "test:browser": "node --import tsx scripts/browser-smoke.ts",
+    "demo:record": "node --import tsx scripts/browser-smoke.ts --record",
+    "build": "npm run typecheck && npm run build -w apps/web",
+    "gemini:check": "node --env-file-if-exists=.env --import tsx apps/api/src/ai/check.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "lucide-react": "^0.545.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/supertest": "^6.0.3",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.39.0",
+    "playwright": "^1.66.0",
+    "supertest": "^7.1.4",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"@desk/api","private":true,"type":"module","scripts":{"dev":"node --watch --env-file-if-exists=../../.env --import tsx src/index.ts"}}
