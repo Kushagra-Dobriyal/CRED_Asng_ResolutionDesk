@@ -1,0 +1,8 @@
+# Known limitations
+
+- **Live Gemini is unverified.** No private key and account-verified model are configured on this machine. The account probe exits with the missing-key message. Offline fixtures and mocked provider failures establish workflow behavior. Live quality, quota and latency require a configured account.
+- **Synthetic scope.** Collection records, dialer rules, test fixtures and stakeholder examples are local samples. The 19:00 window is fictional. Generic requests in offline mode can be saved and handled manually. Open-ended interpretation requires Gemini.
+- **Functional candidates.** The solver evaluates two pre-reviewed aggregation candidates and provides diffs. The app leaves the sandbox source unchanged and requires review. GitHub pull requests and external deployment require separate access and authorization.
+- **Workflow depth.** Conflicts are detected for explicitly entered matching requirement fields. Duplicate discovery uses lexical search and recent accessible history, with a human linking the primary request. Follow-ups appear in the app when due. External notification delivery and embedding retrieval are future work.
+- **Local operations.** The demo shares one SQLite file and uses one API process. Demo accounts have public passwords and staff access to all local requests. Production authentication, tenancy, hosted storage backups and multi-instance coordination remain out of scope.
+- **Evaluation coverage.** Browser checks target Edge at desktop and mobile viewport sizes. Broader live unseen-input evaluation, a measured monetary cost, external service integrations and production load testing remain open.

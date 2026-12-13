@@ -1,0 +1,8 @@
+# Local workspace security controls
+
+- **Identity and access.** Random eight-hour session tokens are stored as SHA-256 digests and issued in HTTP-only, SameSite Strict cookies. Demo passwords use salted scrypt hashes. The server checks requester ownership, reviewer privileges, staff privileges and fix-test privileges.
+- **Origin and limits.** The Express API checks browser mutation origins, caps JSON body size, rate-limits logins and agent turns, and sets security headers. SQLite enforces at most one active agent run per request.
+- **Credentials.** Gemini is server-side. The ignored root `.env` can hold a private, rotated API key and the verified model. Request text and agent evidence go through secret-pattern and configured-key redaction; Gemini errors returned to the UI use controlled messages.
+- **Tool boundary.** Validated tool names resolve to predefined, parameterized reads, a fixed source path, and an assertion-based test harness. Candidate evaluation has two fixed IDs. The registry accepts zero shell commands, arbitrary queries, file paths or external URLs. Retrieved content is untrusted in the planner prompt and cannot change permissions.
+- **Human controls.** Active conflicts prevent approval. Latest-version checks prevent stale approval. Candidate fixes are diffs for local review and use synthetic records. Verification and reopening are explicit, attributed actions.
+- **Scope.** Bind to loopback with the bundled demo authentication enabled. Use the synthetic dataset and remove private customer details from sample messages. A shared deployment requires production authentication, tenant isolation, deployment controls and a defined policy for sending data to the configured model.
